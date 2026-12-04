@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="TTracking — monitoramento e segurança residencial. App de celular e site.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TTracking">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>TTracking | Remoto</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./config.js"></script>
+</head>
+<body>
+<div class="c">
+
+  <header>
+    <h1>TTracking — <span id="nomeSite">…</span></h1>
+    <div class="cx" id="conexao">Conectando…</div>
+    <div class="sel">
+      <input id="inpSite" placeholder="código do local (ex.: casa)" inputmode="text" autocapitalize="none" autocomplete="off">
+      <button id="btnTrocar" type="button">Trocar</button>
+    </div>
+    <button id="btnInstall" class="btn-instalar" type="button">📲 Instalar app no celular</button>
+  </header>
+
+  <div class="box">
+    <h2>Estado</h2>
+    <span id="estadoSistema" class="estado desarmado">AGUARDANDO</span>
+  </div>
+
+  <div class="box ctrl">
+    <div class="grp">
+      <div><span id="led" class="led off"></span><strong id="ct">Desarmado</strong></div>
+      <div class="pd" id="pd"></div>
+      <button id="bt" class="btn armar" type="button">ARMAR</button>
+    </div>
+    <div class="grp">
+      <div><strong>Alerta remoto</strong></div>
+      <div class="pd" id="pda"></div>
+      <button id="ba" class="btn alerta" type="button" disabled>ACIONAR ALERTA</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Temperatura</h3><div class="v" id="temp">--</div><div class="d">°C</div></div>
+    <div class="card"><h3>Umidade</h3><div class="v" id="umi">--</div><div class="d">%</div></div>
+    <div class="card"><h3>Movimento</h3><div class="v" id="mov">--</div><div class="d">PIR</div></div>
+    <div class="card"><h3>Porta</h3><div class="v" id="por">--</div><div class="d">Reed</div></div>
+  </div>
+
+  <div class="box">
+    <h2>Histórico</h2>
+    <canvas id="graf"></canvas>
+  </div>
+
+  <div class="box">
+    <h2>Alertas</h2>
+    <div id="al" class="msg normal">Nenhum.</div>
+    <div id="em" class="msg normal">Emergência off.</div>
+  </div>
+
+  <div class="box">
+    <h2>Log de eventos</h2>
+    <ul id="log"></ul>
+  </div>
+
+  <div class="rodape">TTracking — funciona em qualquer rede</div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<script src="./app.js"></script>
+<script>
+  // Registra o service worker (permite instalar o app e abrir offline).
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>

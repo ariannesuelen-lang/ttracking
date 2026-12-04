@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  backend:
+    build: .
+    image: ttracking-backend:1.0.0
+    container_name: ttracking-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      # Banco MariaDB (opcional). Sem DB_URL, usa H2 em arquivo.
+      # DB_URL: jdbc:mariadb://mariadb:3306/monitoramento_db
+      # DB_USERNAME: monitoramento_app
+      # DB_PASSWORD: ttracking000
+      # DB_DRIVER: org.mariadb.jdbc.Driver
+      MQTT_ENABLED: "true"
+      MQTT_BROKER: tcp://broker.hivemq.com:1883
+      MQTT_TOPIC_PREFIX: ttracking
+      # Proteja a API com token (opcional):
+      # TTRACKING_API_TOKEN: seu-token-secreto
+    volumes:
+      - ttracking-data:/app/data
+    networks:
+      - ttracking
+
+  # Banco persistente (opcional). Ative descomentando o bloco e as envs do backend.
+  # mariadb:
+  #   image: mariadb:11
+  #   container_name: ttracking-db
+  #   restart: unless-stopped
+  #   environment:
+  #     MARIADB_ROOT_PASSWORD: root
+  #     MARIADB_DATABASE: monitoramento_db
+  #     MARIADB_USER: monitoramento_app
+  #     MARIADB_PASSWORD: ttracking000
+  #   volumes:
+  #     - ttracking-db:/var/lib/mysql
+  #   networks:
+  #     - ttracking
+
+volumes:
+  ttracking-data:
+
+networks:
+  ttracking:
